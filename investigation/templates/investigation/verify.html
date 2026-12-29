@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberTrace - Verification</title>
+    <style>
+        body {
+            background: #080d19;
+            color: white;
+            font-family: Arial;
+            padding: 40px;
+        }
+
+        .box {
+            background: #111c2e;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .hash {
+            overflow-wrap: anywhere;
+            color: #38bdf8;
+        }
+
+        .success { color: #4ade80; }
+        .danger { color: #f87171; }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Evidence Integrity Verification</h1>
+
+    <h3>{{ evidence.file_name }}</h3>
+
+    <p>Original SHA-256:</p>
+    <p class="hash">{{ evidence.sha256_hash }}</p>
+
+    <p>Current SHA-256:</p>
+    <p class="hash">{{ current_hash }}</p>
+
+    {% if is_verified %}
+
+        <h2 class="success">✓ Integrity Verified</h2>
+        <p>File hash matches the stored reference hash.</p>
+
+    {% else %}
+
+        <h2 class="danger">⚠ Integrity Mismatch</h2>
+        <p>File hash does not match the stored reference hash.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/" style="color:#38bdf8;">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

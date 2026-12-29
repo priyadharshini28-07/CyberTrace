@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Threat Detection</title>
+    <style>
+        body {background:#080d19;color:white;font-family:Arial;padding:35px;}
+        .card {background:#111c2e;padding:25px;margin:15px 0;border-radius:10px;}
+        .high {color:#f87171;}
+        .medium {color:#facc15;}
+        .low {color:#4ade80;}
+        a {color:#38bdf8;}
+    </style>
+</head>
+<body>
+<h1>CyberTrace | Threat Detection</h1>
+
+<div class="card">
+    <h2 class="high">High Risk: {{ high_risk }}</h2>
+    <h2 class="medium">Medium Risk: {{ medium_risk }}</h2>
+    <h2 class="low">Low Risk: {{ low_risk }}</h2>
+</div>
+
+{% for log in logs %}
+<div class="card">
+    <h3>{{ log.log_file.name }}</h3>
+    <p>Suspicious Entries: {{ log.suspicious_count }}</p>
+    <p>Risk Level: {{ log.risk_level }}</p>
+</div>
+{% empty %}
+<p>No analysed logs available.</p>
+{% endfor %}
+
+<a href="/">Back to Dashboard</a>
+</body>
+</html>

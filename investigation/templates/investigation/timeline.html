@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Investigation Timeline</title>
+    <style>
+        body {background:#080d19;color:white;font-family:Arial;padding:35px;}
+        .event {background:#111c2e;padding:20px;margin:15px 0;border-left:4px solid #38bdf8;border-radius:8px;}
+        a {color:#38bdf8;}
+    </style>
+</head>
+<body>
+<h1>Investigation Timeline</h1>
+
+{% for event in events %}
+<div class="event">
+    <h3>{{ event.title }}</h3>
+    <p>{{ event.description }}</p>
+    <small>{{ event.date }}</small>
+</div>
+{% empty %}
+<p>No investigation events available.</p>
+{% endfor %}
+
+<a href="/">Back to Dashboard</a>
+</body>
+</html>

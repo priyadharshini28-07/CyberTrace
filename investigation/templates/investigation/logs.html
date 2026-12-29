@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberTrace | Log Analysis</title>
+    <style>
+        body {
+            background:#080d19;
+            color:white;
+            font-family:Arial;
+            padding:35px;
+        }
+        .box {
+            background:#111c2e;
+            padding:25px;
+            margin:20px 0;
+            border-radius:12px;
+        }
+        button {
+            background:#0284c7;
+            color:white;
+            padding:12px 20px;
+            border:0;
+            cursor:pointer;
+        }
+        .risk {color:#38bdf8;}
+        .danger {color:#f87171;}
+        a {color:#38bdf8;}
+        pre {white-space:pre-wrap;overflow-wrap:anywhere;}
+    </style>
+</head>
+<body>
+
+<h1>CYBERTRACE | Log Analysis Engine</h1>
+
+{% if form %}
+<div class="box">
+    <h2>Upload System Log</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Analyse Log File</button>
+    </form>
+</div>
+{% endif %}
+
+{% if log_entry %}
+<div class="box">
+    <h2>Analysis Results</h2>
+
+    <p>Total Lines: {{ log_entry.total_lines }}</p>
+    <p>Suspicious Entries: {{ log_entry.suspicious_count }}</p>
+
+    <h2 class="risk">
+        Risk Level: {{ log_entry.risk_level }}
+    </h2>
+
+    <h3>Suspicious Activities</h3>
+
+    {% for line in suspicious_lines %}
+        <p class="danger">{{ line }}</p>
+    {% empty %}
+        <p>No matching suspicious keywords found.</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+<a href="/">Back to Dashboard</a>
+
+</body>
+</html>
+

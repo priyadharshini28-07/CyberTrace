@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberTrace | Investigation Report</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080d19;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 35px;
+        }
+
+        .report-container {
+            max-width: 900px;
+            margin: auto;
+            background: #111c2e;
+            padding: 35px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin: 30px 0 15px;
+            color: #38bdf8;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: #080d19;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #24354e;
+        }
+
+        .card h3 {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .card p {
+            font-size: 28px;
+            margin-top: 12px;
+            color: #38bdf8;
+        }
+
+        .record {
+            background: #080d19;
+            padding: 18px;
+            margin-top: 12px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .hash {
+            color: #38bdf8;
+            overflow-wrap: anywhere;
+        }
+
+        .risk-high {
+            color: #f87171;
+        }
+
+        .risk-medium {
+            color: #facc15;
+        }
+
+        .risk-low {
+            color: #4ade80;
+        }
+
+        .actions {
+            margin-top: 30px;
+        }
+
+        button {
+            background: #0284c7;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #38bdf8;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding: 0;
+            }
+
+            .report-container,
+            .card,
+            .record {
+                background: white;
+                color: black;
+                border: 1px solid #ccc;
+            }
+
+            .actions {
+                display: none;
+            }
+
+            h1, h2, .hash {
+                color: #075985;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="report-container">
+
+    <h1>CYBERTRACE</h1>
+
+    <p>Digital Forensic Investigation Report</p>
+
+    <p>Generated for: {{ request.user.username }}</p>
+
+    <div class="summary">
+
+        <div class="card">
+            <h3>Total Evidence</h3>
+            <p>{{ evidences.count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Log Files</h3>
+            <p>{{ logs.count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>High Risk Logs</h3>
+            <p>{{ high_risk }}</p>
+        </div>
+
+    </div>
+
+    <h2>Digital Evidence Records</h2>
+
+    {% for evidence in evidences %}
+
+    <div class="record">
+
+        <h3>{{ evidence.file_name }}</h3>
+
+        <p>Uploaded: {{ evidence.uploaded_at }}</p>
+
+        <p>SHA-256 Hash:</p>
+
+        <p class="hash">
+            {{ evidence.sha256_hash }}
+        </p>
+
+    </div>
+
+    {% empty %}
+
+    <p>No evidence records available.</p>
+
+    {% endfor %}
+
+
+    <h2>Log Analysis Records</h2>
+
+    {% for log in logs %}
+
+    <div class="record">
+
+        <h3>{{ log.log_file.name }}</h3>
+
+        <p>Total Lines: {{ log.total_lines }}</p>
+
+        <p>Suspicious Entries: {{ log.suspicious_count }}</p>
+
+        <p>
+            Risk Level:
+
+            {% if log.risk_level == 'High' %}
+                <span class="risk-high">HIGH</span>
+
+            {% elif log.risk_level == 'Medium' %}
+                <span class="risk-medium">MEDIUM</span>
+
+            {% else %}
+                <span class="risk-low">{{ log.risk_level }}</span>
+            {% endif %}
+
+        </p>
+
+    </div>
+
+    {% empty %}
+
+    <p>No log records available.</p>
+
+    {% endfor %}
+
+
+    <div class="actions">
+
+        <button onclick="window.print()">
+            Print / Save as PDF
+        </button>
+
+        <a href="/">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

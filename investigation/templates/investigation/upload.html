@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberTrace | Upload Evidence</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080d19;
+            color: white;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .upload-box {
+            max-width: 550px;
+            margin: 50px auto;
+            background: #111c2e;
+            padding: 35px;
+            border: 1px solid #24354e;
+            border-radius: 15px;
+            box-shadow: 0 0 25px #0284c733;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #080d19;
+            border: 1px solid #334155;
+            color: white;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #0284c7;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0369a1;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .help {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="upload-box">
+
+    <h1>CYBERTRACE</h1>
+
+    <p class="subtitle">
+        Digital Evidence Management System
+    </p>
+
+    <h2>Upload Digital Evidence</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Upload Evidence
+        </button>
+
+    </form>
+
+    <p class="help">
+        SHA-256 hash will be calculated automatically
+        when the evidence is saved.
+    </p>
+
+    <a href="/" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

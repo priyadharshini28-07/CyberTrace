@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberTrace | Investigation Center</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080d19;
+            color: #e5e7eb;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #111c2e;
+            padding: 22px 40px;
+            border-bottom: 1px solid #24354e;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            color: #38bdf8;
+            letter-spacing: 2px;
+        }
+
+        .logout {
+            color: #f87171;
+            text-decoration: none;
+            border: 1px solid #f87171;
+            padding: 9px 18px;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #94a3b8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: #111c2e;
+            border: 1px solid #24354e;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .stat-card h3 {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .stat-card p {
+            color: #38bdf8;
+            font-size: 32px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .section-title {
+            margin: 30px 0 20px;
+            color: #38bdf8;
+        }
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .module {
+            background: #111c2e;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #24354e;
+            transition: 0.3s;
+        }
+
+        .module:hover {
+            transform: translateY(-5px);
+            border-color: #38bdf8;
+        }
+
+        .module h3 {
+            margin-bottom: 12px;
+            color: #38bdf8;
+        }
+
+        .module p {
+            color: #94a3b8;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .module a {
+            display: inline-block;
+            color: white;
+            background: #0284c7;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .module a:hover {
+            background: #0369a1;
+        }
+
+        .record {
+            background: #111c2e;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #24354e;
+            overflow-wrap: anywhere;
+        }
+
+        .record h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .record p {
+            margin: 8px 0;
+            color: #cbd5e1;
+        }
+
+        .hash {
+            color: #38bdf8 !important;
+            overflow-wrap: anywhere;
+        }
+
+        .verify {
+            display: inline-block;
+            margin-top: 12px;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .status {
+            color: #4ade80;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+
+        .empty {
+            color: #94a3b8;
+            margin: 15px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            border-top: 1px solid #24354e;
+            margin-top: 40px;
+        }
+
+        @media(max-width:600px) {
+            header {
+                padding: 20px;
+            }
+
+            .container {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>CYBERTRACE</h1>
+
+    <div>
+        <span style="color:#94a3b8;margin-right:15px;">
+            Investigator: {{ request.user.username }}
+        </span>
+
+        <a href="{% url 'logout' %}" class="logout">
+            Logout
+        </a>
+    </div>
+
+</header>
+
+
+<div class="container">
+
+    <div class="welcome">
+
+        <h2>Digital Investigation Center</h2>
+
+        <p>
+            Welcome to CyberTrace Digital Evidence
+            Investigation Platform.
+        </p>
+
+    </div>
+
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Evidence Files</h3>
+            <p>{{ total_evidence }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Log Files</h3>
+            <p>{{ total_logs }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>High Risk Logs</h3>
+            <p>{{ high_risk }}</p>
+        </div>
+
+    </div>
+
+
+    <!-- INVESTIGATION MODULES -->
+
+    <h2 class="section-title">
+        Investigation Modules
+    </h2>
+
+    <div class="modules">
+
+        <div class="module">
+            <h3>Evidence Management</h3>
+
+            <p>
+                Upload and manage digital evidence
+                files for investigation.
+            </p>
+
+            <a href="{% url 'upload_evidence' %}">
+                Upload Evidence
+            </a>
+        </div>
+
+
+        <div class="module">
+            <h3>Log Analysis</h3>
+
+            <p>
+                Analyse system logs and identify
+                suspicious keyword patterns.
+            </p>
+
+            <a href="{% url 'analyze_logs' %}">
+                Analyse Logs
+            </a>
+        </div>
+
+
+        <div class="module">
+            <h3>Threat Detection</h3>
+
+            <p>
+                View risk classifications from
+                analysed log files.
+            </p>
+
+            <a href="{% url 'threat_detection' %}">
+                View Threats
+            </a>
+        </div>
+
+
+        <div class="module">
+            <h3>Investigation Timeline</h3>
+
+            <p>
+                View evidence uploads and log
+                analysis events chronologically.
+            </p>
+
+            <a href="{% url 'investigation_timeline' %}">
+                View Timeline
+            </a>
+        </div>
+
+
+        <div class="module">
+            <h3>Investigation Report</h3>
+
+            <p>
+                Generate and print a complete
+                digital investigation report.
+            </p>
+
+            <a href="{% url 'generate_report' %}">
+                Generate Report
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- EVIDENCE RECORDS -->
+
+    <h2 class="section-title">
+        Digital Evidence Records
+    </h2>
+
+    {% for evidence in evidences %}
+
+    <div class="record">
+
+        <h3>{{ evidence.file_name }}</h3>
+
+        <p>
+            Uploaded: {{ evidence.uploaded_at }}
+        </p>
+
+        <p>SHA-256 Hash:</p>
+
+        <p class="hash">
+            {{ evidence.sha256_hash }}
+        </p>
+
+        <a href="{% url 'verify_evidence' evidence.id %}"
+           class="verify">
+            Verify Evidence Integrity →
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <p class="empty">
+        No evidence uploaded yet.
+    </p>
+
+    {% endfor %}
+
+
+    <!-- LOG RECORDS -->
+
+    <h2 class="section-title">
+        Log Analysis Records
+    </h2>
+
+    {% for log in logs %}
+
+    <div class="record">
+
+        <h3>{{ log.log_file.name }}</h3>
+
+        <p>
+            Total Lines: {{ log.total_lines }}
+        </p>
+
+        <p>
+            Suspicious Entries: {{ log.suspicious_count }}
+        </p>
+
+        <p>
+            Risk Level: {{ log.risk_level }}
+        </p>
+
+        <p>
+            Uploaded: {{ log.uploaded_at }}
+        </p>
+
+    </div>
+
+    {% empty %}
+
+    <p class="empty">
+        No log files analysed yet.
+    </p>
+
+    {% endfor %}
+
+
+    <h3 class="status">
+        ● Investigation System Initialized
+    </h3>
+
+</div>
+
+
+<footer>
+
+    CyberTrace | Digital Evidence Investigation Platform
+
+    <p style="margin-top:8px;">
+        Academic Cybersecurity Project
+    </p>
+
+</footer>
+
+</body>
+</html>
